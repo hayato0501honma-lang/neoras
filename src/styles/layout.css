@@ -1,0 +1,869 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  font-family:
+    "Yu Gothic Medium",
+    "Yu Gothic",
+    "YuGothic",
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Meiryo",
+    sans-serif;
+
+  background: #0a0a0a;
+  color: #fff;
+}
+
+body {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* =========================================
+   3 LAYOUT
+========================================= */
+
+.layout {
+  width: 100%;
+  height: 100vh;
+
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 340px;
+
+  gap: 0;
+
+  overflow: hidden;
+
+  background: #000;
+}
+
+/* =========================================
+   LEFT SIDEBAR
+========================================= */
+
+.sidebar {
+  height: 100vh;
+
+  background: #0a0a0a;
+
+  border-right:
+    1px solid rgba(255,255,255,.08);
+
+  overflow-y: auto;
+
+  padding:
+    20px
+    16px
+    120px;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar_logo {
+  font-size: 24px;
+  font-weight: bold;
+
+  margin-bottom: 20px;
+
+  letter-spacing: .06em;
+}
+
+.sidebar_menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar_btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: transparent;
+  border: none;
+
+  color: rgba(255,255,255,.75);
+
+  padding: 11px 12px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.sidebar_btn:hover {
+  background: rgba(255,255,255,.06);
+  color: #fff;
+}
+
+.sidebar_btn.active {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.sidebar_btn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.sidebar_section {
+  margin-top: 25px;
+}
+
+.sidebar_title {
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+
+  margin-bottom: 12px;
+
+  font-weight: bold;
+
+  letter-spacing: .04em;
+}
+
+.sidebar_playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar_playlist_item {
+  padding: 9px 10px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  color: rgba(255,255,255,.8);
+
+  font-size: 14px;
+
+  transition: .2s;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar_playlist_item:hover {
+  background: rgba(255,255,255,.06);
+  color: #fff;
+}
+
+/* =========================================
+   CENTER
+========================================= */
+
+.center {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #151515,
+      #0a0a0a 250px
+    );
+
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+  width: 100%;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  background:
+    rgba(10,10,10,.75);
+
+  backdrop-filter: blur(10px);
+
+  border-bottom:
+    1px solid rgba(255,255,255,.06);
+
+  flex-shrink: 0;
+
+  border-radius: 0 0 14px 14px;
+}
+
+.topbar_left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.home_btn {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  border: none;
+
+  background:
+    rgba(255,255,255,.06);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+.home_btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.search_input {
+  width: 420px;
+  max-width: 100%;
+
+  height: 42px;
+
+  border: none;
+  outline: none;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255,255,255,.08);
+
+  color: #fff;
+
+  padding: 0 16px;
+
+  font-size: 14px;
+}
+
+.search_input::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+.topbar_right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload_btn {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  border: none;
+
+  background:
+    rgba(255,255,255,.08);
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload_btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.main {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding-top: 10px;
+}
+
+.main::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================
+   HOME
+========================================= */
+
+.home_section {
+  margin-bottom: 25px;
+}
+
+.home_section_title {
+  font-size: 26px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* =========================================
+   FOLLOW LIST
+========================================= */
+
+.follow-list {
+  display: flex;
+  gap: 16px;
+
+  overflow-x: auto;
+
+  padding-bottom: 4px;
+}
+
+.follow-list::-webkit-scrollbar {
+  display: none;
+}
+
+.follow_item {
+  min-width: 74px;
+
+  text-decoration: none;
+  color: #fff;
+
+  text-align: center;
+}
+
+.follow_item img {
+  width: 68px;
+  height: 68px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  margin-bottom: 6px;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+}
+
+.follow-name {
+  display: block;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.follow-meta {
+  font-size: 10px;
+  color: rgba(255,255,255,.55);
+}
+
+/* =========================================
+   ALBUM
+========================================= */
+
+.album_grid {
+  display: flex;
+  gap: 16px;
+
+  overflow-x: auto;
+
+  padding-bottom: 4px;
+}
+
+.album_grid::-webkit-scrollbar {
+  display: none;
+}
+
+.album_card {
+  width: 168px;
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+.album_cover {
+  width: 168px;
+  height: 168px;
+
+  border-radius: 10px;
+
+  object-fit: cover;
+
+  margin-bottom: 8px;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+}
+
+.album_title {
+  font-size: 15px;
+  margin-bottom: 4px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album_artist {
+  font-size: 12px;
+  color: rgba(255,255,255,.6);
+}
+
+/* =========================================
+   HERO PICK
+========================================= */
+
+.hero_pick {
+  width: 100%;
+
+  background:
+    rgba(255,255,255,.05);
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+.hero_pick_inner {
+  display: flex;
+  gap: 16px;
+
+  padding: 16px;
+}
+
+.hero_pick_cover img {
+  width: 120px;
+  height: 120px;
+
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.hero_badge {
+  font-size: 10px;
+  color: rgba(255,255,255,.6);
+
+  margin-bottom: 8px;
+
+  letter-spacing: .08em;
+}
+
+.hero_title {
+  font-size: 24px;
+  margin-bottom: 8px;
+
+  font-weight: bold;
+}
+
+.hero_sub {
+  font-size: 13px;
+  color: rgba(255,255,255,.7);
+
+  line-height: 1.5;
+}
+
+.hero_cta {
+  margin-top: 14px;
+
+  border: none;
+
+  background: #fff;
+  color: #000;
+
+  height: 40px;
+  padding: 0 18px;
+
+  border-radius: 999px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   TRACK LIST
+========================================= */
+
+.tracks_list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.track_item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+
+  border-radius: 10px;
+
+  transition: .2s;
+
+  cursor: pointer;
+}
+
+.track_item:hover {
+  background:
+    rgba(255,255,255,.06);
+}
+
+.track_left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.track_thumb {
+  width: 54px;
+  height: 54px;
+
+  border-radius: 6px;
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.track_meta {
+  min-width: 0;
+}
+
+.track_title {
+  font-size: 15px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  margin-bottom: 3px;
+}
+
+.track_artist {
+  font-size: 11px;
+  color: rgba(255,255,255,.55);
+}
+
+.track_actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  flex-shrink: 0;
+  margin-right: 15px;
+}
+
+.track_icon_btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.track_icon_btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================
+   RIGHTBAR
+========================================= */
+
+.rightbar {
+  height: 100vh;
+
+  overflow-y: auto;
+
+  background: #0a0a0a;
+
+  border-left:
+    1px solid rgba(255,255,255,.08);
+
+  padding:
+    20px
+    18px
+    140px;
+}
+
+.rightbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================
+   PLAYER
+========================================= */
+
+.player {
+  position: fixed;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 88px;
+
+  background:
+    rgba(18,18,18,.92);
+
+  backdrop-filter: blur(12px);
+
+  border-top:
+    1px solid rgba(255,255,255,.08);
+
+  z-index: 999;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 1100px) {
+
+  .layout {
+    grid-template-columns:
+      90px
+      minmax(0, 1fr);
+  }
+
+  .rightbar {
+    display: none;
+  }
+
+  .sidebar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .sidebar_logo {
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .sidebar_btn {
+    justify-content: center;
+    padding: 12px 10px;
+  }
+
+  .sidebar_btn span {
+    display: none;
+  }
+
+  .sidebar_title {
+    display: none;
+  }
+
+  .sidebar_playlist {
+    gap: 8px;
+  }
+
+  .sidebar_playlist_item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+
+    font-size: 11px;
+
+    text-align: center;
+  }
+
+  .center {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .center {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .topbar {
+    height: 62px;
+
+    padding-left: 15px;
+    padding-right: 15px;
+
+    border-radius: 0;
+  }
+
+  .topbar_left {
+    flex: 1;
+  }
+
+  .search_input {
+    width: 100%;
+    height: 40px;
+  }
+
+  .main {
+    padding:
+      20px
+      15px
+      130px;
+  }
+
+  .home_section {
+    margin-bottom: 25px;
+  }
+
+  .home_section_title {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .follow-list {
+    gap: 12px;
+  }
+
+  .follow_item img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .album_grid {
+    gap: 12px;
+  }
+
+  .album_card {
+    width: 138px;
+  }
+
+  .album_cover {
+    width: 138px;
+    height: 138px;
+    border-radius: 8px;
+  }
+
+  .album_title {
+    font-size: 13px;
+  }
+
+  .album_artist {
+    font-size: 11px;
+  }
+
+  .hero_pick_inner {
+    flex-direction: column;
+  }
+
+  .hero_pick_cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero_title {
+    font-size: 20px;
+  }
+
+  .track_item {
+    padding: 8px 10px;
+  }
+
+  .track_thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .track_title {
+    font-size: 14px;
+  }
+
+  .track_artist {
+    font-size: 11px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .home_btn,
+  .upload_btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home_btn img,
+  .upload_btn img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .search_input {
+    font-size: 13px;
+    padding: 0 14px;
+  }
+
+  .hero_cta {
+    width: 100%;
+  }
+
+}
